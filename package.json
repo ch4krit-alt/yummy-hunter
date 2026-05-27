@@ -1,0 +1,14 @@
+{
+  "name": "yummy-hunter",
+  "version": "1.0.0",
+  "description": "Y2K hashtag launcher for trendy new BKK eats via TikTok & Google Maps",
+  "scripts": {
+    "start": "serve -s . -l tcp://0.0.0.0:${PORT:-3000}"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
