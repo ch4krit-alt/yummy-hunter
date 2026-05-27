@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🍡 Yummy Hunter ✨ — ตามล่าร้านฮิตจาก TikTok &amp; IG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bungee&family=Noto+Sans+Thai:wght@400;500;700;800;900&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #ff2d95;
+  --hot: #ff5fa2;
+  --purple: #9b3dff;
+  --cyan: #00d9ff;
+  --lime: #c5f400;
+  --yellow: #ffd60a;
+  --cream: #fff8e7;
+  --ink: #1a0b2e;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  font-family: 'Mali', 'Noto Sans Thai', system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 10%, #ffd1e8 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 20%, #d4f0ff 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 90%, #fff3a0 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, #e0d0ff 0%, transparent 50%),
+    linear-gradient(180deg, #fff8e7 0%, #ffe8f3 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Floating decoration */
+.deco {
+  position: fixed; pointer-events: none; z-index: 0;
+  font-size: 32px;
+  animation: float 8s ease-in-out infinite;
+}
+.deco.d1 { top: 8%; left: 5%; animation-delay: 0s; font-size: 40px; }
+.deco.d2 { top: 15%; right: 8%; animation-delay: -2s; font-size: 36px; }
+.deco.d3 { top: 60%; left: 3%; animation-delay: -4s; font-size: 28px; }
+.deco.d4 { bottom: 15%; right: 5%; animation-delay: -1s; font-size: 44px; }
+.deco.d5 { top: 40%; right: 3%; animation-delay: -3s; font-size: 30px; }
+.deco.d6 { bottom: 30%; left: 8%; animation-delay: -5s; font-size: 34px; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(8deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.container {
+  position: relative; z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+/* Hero */
+.hero { text-align: center; padding: 30px 0 20px; }
+.hero-emoji {
+  font-size: 64px; display: inline-block;
+  animation: wiggle 2s ease-in-out infinite;
+}
+.hero-title {
+  font-family: 'Bagel Fat One', cursive;
+  font-size: clamp(40px, 8vw, 72px);
+  margin: 8px 0 4px;
+  background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan), var(--pink));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.hero-subtitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+.hero-subtitle span { background: var(--yellow); padding: 2px 10px; border-radius: 999px; }
+
+/* Sticker card base */
+.sticker {
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 20px;
+}
+
+/* Section title */
+.section-title {
+  font-family: 'Bagel Fat One', cursive;
+  font-size: 26px;
+  margin: 30px 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title .pill {
+  background: var(--ink); color: white;
+  padding: 4px 14px; border-radius: 999px;
+  font-size: 14px; font-family: 'Bungee', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* Builder grid */
+.builder { margin-top: 20px; }
+.builder .row { display: grid; gap: 16px; margin-bottom: 16px; }
+.builder .row.cols-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .builder .row.cols-2 { grid-template-columns: 1fr; } }
+
+.label {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.label .badge {
+  background: var(--pink); color: white;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; margin-left: 6px;
+  font-family: 'Bungee', sans-serif;
+}
+
+/* Chip group */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  background: white;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  user-select: none;
+  color: var(--ink);
+}
+.chip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.chip.active { background: var(--pink); color: white; }
+.chip.cat.active { background: var(--purple); color: white; }
+.chip.vibe.active { background: var(--cyan); color: var(--ink); }
+.chip.area.active { background: var(--lime); color: var(--ink); }
+
+/* Hashtag preview */
+.tag-preview {
+  margin-top: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, #fff0f7, #f0e8ff);
+  border: 2.5px dashed var(--purple);
+  border-radius: 20px;
+}
+.tag-preview-label {
+  font-family: 'Bungee', sans-serif;
+  font-size: 13px;
+  color: var(--purple);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  background: white;
+  border: 2px solid var(--purple);
+  color: var(--purple);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tag:hover { background: var(--purple); color: white; }
+.tag.copied { background: var(--lime); border-color: var(--ink); color: var(--ink); }
+
+/* Launch buttons */
+.launches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.launch-btn {
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 16px 12px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-align: center;
+  font-family: inherit;
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+.launch-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.launch-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.launch-btn .icon { font-size: 32px; display: block; margin-bottom: 4px; }
+.launch-btn .name { font-weight: 800; font-size: 15px; }
+.launch-btn .sub { font-size: 11px; color: #666; font-family: 'Bungee', sans-serif; letter-spacing: 0.5px; }
+
+.launch-btn.tiktok { background: linear-gradient(135deg, #fff, #ffe0f0); }
+.launch-btn.ig { background: linear-gradient(135deg, #fff, #ffe8d4); }
+.launch-btn.threads { background: linear-gradient(135deg, #fff, #f0f0f0); }
+.launch-btn.lemon8 { background: linear-gradient(135deg, #fff, #fff5d4); }
+.launch-btn.x { background: linear-gradient(135deg, #fff, #e8e8e8); }
+.launch-btn.wongnai { background: linear-gradient(135deg, #fff, #ffe4e1); }
+.launch-btn.maps { background: linear-gradient(135deg, #fff, #e0f0ff); }
+.launch-btn.pantip { background: linear-gradient(135deg, #fff, #e8ffe0); }
+
+/* Big YOLO button */
+.yolo-btn {
+  margin-top: 16px;
+  background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
+  background-size: 200% 100%;
+  color: white;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 18px 32px;
+  font-family: 'Bagel Fat One', cursive;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  width: 100%;
+  animation: shimmer 3s ease-in-out infinite;
+  letter-spacing: 1px;
+}
+.yolo-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+.yolo-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+
+/* Preset packs */
+.packs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.pack {
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 18px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+.pack:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 7px 7px 0 var(--ink); }
+.pack-emoji { font-size: 36px; }
+.pack-title { font-family: 'Bagel Fat One', cursive; font-size: 22px; margin: 4px 0; line-height: 1.1; }
+.pack-desc { font-size: 13px; font-weight: 500; opacity: 0.85; }
+
+.pack.p1 { background: linear-gradient(135deg, #ffd1e8, #ffb4d4); }
+.pack.p2 { background: linear-gradient(135deg, #fff3a0, #ffd84a); }
+.pack.p3 { background: linear-gradient(135deg, #c5f4ff, #88d4ff); }
+.pack.p4 { background: linear-gradient(135deg, #e0d0ff, #c4a4ff); }
+.pack.p5 { background: linear-gradient(135deg, #d4ffc5, #a8f08c); }
+.pack.p6 { background: linear-gradient(135deg, #ffd1c4, #ffb088); }
+
+/* Saved list */
+.saved {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+}
+.saved-item {
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  display: flex; align-items: center; gap: 6px;
+}
+.saved-item:hover { background: var(--yellow); }
+.saved-item .x {
+  color: #c00; font-weight: 900; cursor: pointer;
+  padding: 0 4px;
+}
+.saved-empty { font-size: 13px; opacity: 0.6; padding: 6px 2px; }
+
+/* Signature dishes */
+.sig-preview {
+  margin-top: 14px;
+  padding: 16px;
+  background: linear-gradient(135deg, #fff5d4, #ffe8d4);
+  border: 2.5px dashed var(--pink);
+  border-radius: 20px;
+}
+.sig-preview-label {
+  font-family: 'Bungee', sans-serif;
+  font-size: 13px;
+  color: var(--pink);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.sig-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.sig {
+  background: white;
+  border: 2px solid var(--pink);
+  color: var(--pink);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Platforms preview */
+.plat-preview {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #d4f0ff, #e0d4ff);
+  border: 2.5px dashed var(--cyan);
+  border-radius: 20px;
+}
+.plat-preview-label {
+  font-family: 'Bungee', sans-serif;
+  font-size: 13px;
+  color: #0788a8;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.plat-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.plat-badge {
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(26, 11, 46, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s;
+  padding: 16px;
+}
+.modal-overlay.show { opacity: 1; pointer-events: auto; }
+.modal {
+  background: white;
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 24px;
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.9) rotate(-1deg);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-overlay.show .modal { transform: scale(1) rotate(0); }
+.modal-title {
+  font-family: 'Bagel Fat One', cursive;
+  font-size: 28px;
+  margin: 0 0 4px;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.modal-subtitle { font-size: 14px; font-weight: 700; opacity: 0.7; margin-bottom: 16px; }
+.modal-section { margin: 14px 0; }
+.modal-section-label {
+  font-family: 'Bungee', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.modal-actions {
+  display: flex; gap: 10px; margin-top: 22px;
+  flex-wrap: wrap;
+}
+.modal-btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 14px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  font-family: 'Bagel Fat One', cursive;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.modal-btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
+.modal-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.modal-btn.primary {
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  color: white;
+}
+.modal-btn.secondary {
+  background: white;
+  color: var(--ink);
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: white;
+  padding: 12px 24px; border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--pink);
+  z-index: 100;
+  opacity: 0; transition: opacity 0.2s;
+  pointer-events: none;
+  border: 2px solid white;
+}
+.toast.show { opacity: 1; animation: pop 0.3s; }
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 12px;
+  opacity: 0.6;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="deco d1">✨</div>
+<div class="deco d2">🍡</div>
+<div class="deco d3">🌸</div>
+<div class="deco d4">⭐</div>
+<div class="deco d5">🍦</div>
+<div class="deco d6">💖</div>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-emoji">🍡</div>
+    <h1 class="hero-title">Yummy Hunter</h1>
+    <p class="hero-subtitle">ตามล่าร้าน <span>ฮิต + เปิดใหม่</span> จาก TikTok &amp; IG ✨</p>
+  </div>
+
+  <!-- Builder -->
+  <div class="sticker builder">
+
+    <div class="row">
+      <div>
+        <label class="label">📍 เลือกย่าน <span class="badge">1</span></label>
+        <div class="chips" id="areaChips"></div>
+      </div>
+    </div>
+
+    <div class="row cols-2">
+      <div>
+        <label class="label">🍴 หมวด <span class="badge">2</span></label>
+        <div class="chips" id="catChips"></div>
+      </div>
+      <div>
+        <label class="label">✨ ไวบ์ (เลือกได้หลาย) <span class="badge">3</span></label>
+        <div class="chips" id="vibeChips"></div>
+      </div>
+    </div>
+
+    <!-- Hashtag preview -->
+    <div class="tag-preview">
+      <div class="tag-preview-label">🏷️ HASHTAGS · กดเพื่อคัดลอก</div>
+      <div class="tag-list" id="tagList"></div>
+    </div>
+
+    <!-- Signature dishes preview -->
+    <div class="sig-preview">
+      <div class="sig-preview-label">🍴 เมนูซิกเนเจอร์ที่ควรมองหาใน feed</div>
+      <div class="sig-list" id="sigList"></div>
+    </div>
+
+    <!-- Platforms preview -->
+    <div class="plat-preview">
+      <div class="plat-preview-label">🚀 ปุ่มข้างล่างจะเปิด <span id="platCount">4</span> แท็บนี้</div>
+      <div class="plat-list" id="platList"></div>
+    </div>
+
+    <button class="yolo-btn" id="yoloBtn">🚀 ดูสรุปแล้วเปิดเลย!!</button>
+  </div>
+
+  <!-- Launch panel -->
+  <div class="section-title">🎯 ยิงทีละแพลตฟอร์ม <span class="pill">PICK ONE</span></div>
+  <div class="launches" id="launches"></div>
+
+  <!-- Preset packs -->
+  <div class="section-title">🎁 แพ็คสำเร็จรูป <span class="pill">CLICK & GO</span></div>
+  <div class="packs" id="packs"></div>
+
+  <!-- Saved -->
+  <div class="section-title">💾 ที่เพิ่งดู <span class="pill">HISTORY</span></div>
+  <div class="sticker" style="padding: 14px 18px;">
+    <div class="saved" id="savedList"></div>
+  </div>
+
+  <footer>
+    🍡 ไม่ต้องใช้ API · แค่เปิด search ใน TikTok / IG / Wongnai / Lemon8 / Threads ให้ทันที<br>
+    เปิดแล้วเลื่อนหาร้านที่อยากลองได้เลย ✨
+  </footer>
+</div>
+
+<!-- Confirm modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 class="modal-title">🚀 พร้อมเปิดเลย?</h2>
+    <p class="modal-subtitle" id="modalSummary">—</p>
+
+    <div class="modal-section">
+      <div class="modal-section-label">🔍 จะค้นหาด้วย</div>
+      <div class="tag-list" id="modalTags"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">🍴 ลองมองหาเมนูเหล่านี้</div>
+      <div class="sig-list" id="modalSigs"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">🌐 จะเปิดในแพลตฟอร์ม</div>
+      <div class="plat-list" id="modalPlats"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="modal-btn secondary" id="modalCancel">ยกเลิก</button>
+      <button class="modal-btn primary" id="modalGo">เปิดเลย! 🎉</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- Data ----------
+const AREAS = [
+  { th: 'ทองหล่อ', en: 'thonglor', emoji: '✨' },
+  { th: 'เอกมัย', en: 'ekkamai', emoji: '🌿' },
+  { th: 'อารีย์', en: 'ari', emoji: '🌸' },
+  { th: 'สยาม', en: 'siam', emoji: '🛍️' },
+  { th: 'สีลม', en: 'silom', emoji: '🏙️' },
+  { th: 'สาทร', en: 'sathorn', emoji: '🏢' },
+  { th: 'อโศก', en: 'asoke', emoji: '🚇' },
+  { th: 'พระโขนง', en: 'phrakhanong', emoji: '🏘️' },
+  { th: 'อ่อนนุช', en: 'onnut', emoji: '🌳' },
+  { th: 'รัชดา', en: 'ratchada', emoji: '🌃' },
+  { th: 'ลาดพร้าว', en: 'ladprao', emoji: '🛒' },
+  { th: 'จตุจักร', en: 'chatuchak', emoji: '🎪' },
+  { th: 'เยาวราช', en: 'yaowarat', emoji: '🏮' },
+  { th: 'ตลาดพลู', en: 'talatphlu', emoji: '🛶' },
+  { th: 'บางนา', en: 'bangna', emoji: '🌆' },
+  { th: 'พระราม 9', en: 'rama9', emoji: '🏬' },
+  { th: 'บางกะปิ', en: 'bangkapi', emoji: '🍜' },
+  { th: 'นนทบุรี', en: 'nonthaburi', emoji: '🌊' },
+  { th: 'ปากเกร็ด', en: 'pakkret', emoji: '🛵' },
+  { th: 'รังสิต', en: 'rangsit', emoji: '🚆' },
+];
+
+const CATEGORIES = [
+  { key: 'food', th: 'อาหาร', emoji: '🍜', tags: ['อาหาร','กิน','foodie','restaurant','อร่อย'] },
+  { key: 'cafe', th: 'คาเฟ่/กาแฟ', emoji: '☕', tags: ['คาเฟ่','cafe','กาแฟ','coffee','cafehopping','cafestagram'] },
+  { key: 'dessert', th: 'ของหวาน', emoji: '🍰', tags: ['ของหวาน','dessert','ขนม','sweet'] },
+  { key: 'bakery', th: 'เบเกอรี่', emoji: '🥐', tags: ['เบเกอรี่','bakery','ครัวซองต์','croissant','ขนมปัง'] },
+  { key: 'bingsu', th: 'บิงซู/ไอศกรีม', emoji: '🍧', tags: ['บิงซู','bingsu','ไอศกรีม','icecream','เจลาโต้','gelato'] },
+  { key: 'brunch', th: 'บรันช์', emoji: '🥞', tags: ['บรันช์','brunch','breakfast','อาหารเช้า'] },
+  { key: 'ramen', th: 'ราเมน/ญี่ปุ่น', emoji: '🍣', tags: ['ราเมน','ramen','อาหารญี่ปุ่น','japanesefood','ซูชิ','sushi'] },
+  { key: 'korean', th: 'อาหารเกาหลี', emoji: '🌶️', tags: ['อาหารเกาหลี','koreanfood','kbbq','tteokbokki'] },
+];
+
+const VIBES = [
+  { key: 'new',     th: '🆕 เปิดใหม่',    tags: ['เปิดใหม่','ร้านใหม่','newopening','ใหม่ล่าสุด'] },
+  { key: 'viral',   th: '🔥 ไวรัล',       tags: ['ไวรัล','viral','ฮิต','trending','มาแรง'] },
+  { key: 'pretty',  th: '📸 ถ่ายรูปสวย', tags: ['aesthetic','minimal','สายมินิมอล','muji'] },
+  { key: 'cozy',    th: '🌅 นั่งชิล',      tags: ['cozy','chill','นั่งสบาย','บรรยากาศดี'] },
+  { key: 'cheap',   th: '💸 ราคาเป็นมิตร', tags: ['ของถูก','ราคาดี','คุ้มมาก','studentbudget'] },
+  { key: 'hidden',  th: '🕵️ Hidden gem',  tags: ['hiddengem','ร้านลับ','ของดีย่าน'] },
+];
+
+const PACKS = [
+  { id:'p1', emoji:'☕', title:'คาเฟ่เปิดใหม่ทองหล่อ',  desc:'คาเฟ่ + ทองหล่อ + เปิดใหม่', area:'ทองหล่อ', cat:'cafe', vibes:['new'] },
+  { id:'p2', emoji:'🍧', title:'บิงซูไวรัลอารีย์',     desc:'บิงซู + อารีย์ + ไวรัล',    area:'อารีย์',   cat:'bingsu', vibes:['viral'] },
+  { id:'p3', emoji:'🥐', title:'ครัวซองต์ฮิตเอกมัย',  desc:'เบเกอรี่ + เอกมัย + ไวรัล', area:'เอกมัย',   cat:'bakery', vibes:['viral'] },
+  { id:'p4', emoji:'🍜', title:'ราเมนเด็ดสีลม',       desc:'ราเมน + สีลม + hidden gem', area:'สีลม',     cat:'ramen',  vibes:['hidden'] },
+  { id:'p5', emoji:'🥞', title:'บรันช์สวยพระโขนง',    desc:'บรันช์ + พระโขนง + ถ่ายรูปสวย', area:'พระโขนง', cat:'brunch', vibes:['pretty'] },
+  { id:'p6', emoji:'🌶️', title:'KBBQ เปิดใหม่รัชดา',  desc:'เกาหลี + รัชดา + เปิดใหม่', area:'รัชดา',    cat:'korean', vibes:['new'] },
+];
+
+// Signature dishes per category — สิ่งที่ควรมองหาใน feed
+const SIGNATURE_DISHES = {
+  food:    ['ก๋วยเตี๋ยวเรือ','ผัดไทยกุ้งสด','ข้าวมันไก่','ข้าวหน้าเนื้อ','ก๋วยเตี๋ยวต้มยำ','ขนมจีนน้ำยา','ส้มตำ'],
+  cafe:    ['Dirty','มัทฉะลาเต้','เอสเปรสโซ่โทนิค','อเมริกาโน่','ครัวซองต์อัลมอนด์','Basque cheesecake','Filter coffee'],
+  dessert: ['Basque cheesecake','Tiramisu','Crème brûlée','Pavlova','ทาร์ตผลไม้','มูสช็อกโกแลต','มาคารอง','โมจิ'],
+  bakery:  ['ครัวซองต์อัลมอนด์','Kouign-amann','Pain au chocolat','Brioche','Sourdough','Bagel','คานาเล่'],
+  bingsu:  ['บิงซูชาไทย','บิงซูมัทฉะ','บิงซูสตรอเบอร์รี่','บิงซูทุเรียน','เจลาโต้พิสตาชิโอ','ซันเด','ซอฟต์เสิร์ฟ'],
+  brunch:  ['Eggs Benedict','Avocado toast','Pancake stack','French toast','Shakshuka','Big breakfast','Granola bowl'],
+  ramen:   ['ตงโคตสึราเมน','ชาชูราเมน','มิโซะราเมน','โชยุราเมน','สึเคเมน','เกี๊ยวซ่า','ชาฮัง'],
+  korean:  ['ซัมกยอบซัล (หมูสามชั้นย่าง)','ตอกบกกี','จาจังมยอน','บิบิมบับ','คิมจิจิเก','ดักกัลบี','คิมบับ'],
+};
+
+const PLATFORMS = [
+  { key:'tiktok',  name:'TikTok',   sub:'หาเทรนด์ฮิต', icon:'🎵', cls:'tiktok',
+    url: q => `https://www.tiktok.com/search?q=${encodeURIComponent(q.join(' '))}` },
+  { key:'maps',    name:'Google Maps', sub:'ดูตำแหน่ง',icon:'🗺️', cls:'maps',
+    url: q => `https://www.google.com/maps/search/${encodeURIComponent(q.slice(0,2).join(' '))}` },
+];
+
+// ---------- State ----------
+let state = {
+  area: 'ทองหล่อ',
+  cat: 'cafe',
+  vibes: ['new'],
+};
+
+const $ = id => document.getElementById(id);
+
+// ---------- Render Chips ----------
+function renderChips() {
+  $('areaChips').innerHTML = AREAS.map(a =>
+    `<button class="chip area ${state.area===a.th?'active':''}" data-area="${a.th}">${a.emoji} ${a.th}</button>`
+  ).join('');
+
+  $('catChips').innerHTML = CATEGORIES.map(c =>
+    `<button class="chip cat ${state.cat===c.key?'active':''}" data-cat="${c.key}">${c.emoji} ${c.th}</button>`
+  ).join('');
+
+  $('vibeChips').innerHTML = VIBES.map(v =>
+    `<button class="chip vibe ${state.vibes.includes(v.key)?'active':''}" data-vibe="${v.key}">${v.th}</button>`
+  ).join('');
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-area]');
+  if (a) { state.area = a.dataset.area; renderAll(); return; }
+  const c = e.target.closest('[data-cat]');
+  if (c) { state.cat = c.dataset.cat; renderAll(); return; }
+  const v = e.target.closest('[data-vibe]');
+  if (v) {
+    const k = v.dataset.vibe;
+    if (state.vibes.includes(k)) state.vibes = state.vibes.filter(x=>x!==k);
+    else state.vibes.push(k);
+    renderAll();
+    return;
+  }
+});
+
+// ---------- Hashtag Generator ----------
+function cleanTag(s) {
+  return String(s).replace(/[\s#@\-_.,/\\]+/g,'').toLowerCase();
+}
+
+function generateTags() {
+  const area = AREAS.find(a => a.th === state.area);
+  const cat = CATEGORIES.find(c => c.key === state.cat);
+  const tags = new Set();
+
+  // Combined area + category (highest signal)
+  tags.add(`${cat.th}${area.th}`);
+  tags.add(`${area.th}${cat.th}`);
+  tags.add(`${cat.tags[0]}${area.en}`);
+  if (cat.tags[1]) tags.add(`${cat.tags[1]}${area.en}`);
+
+  // Area tags
+  tags.add(area.th);
+  tags.add(area.en);
+
+  // Category tags
+  cat.tags.slice(0, 3).forEach(t => tags.add(t));
+
+  // Vibe tags
+  state.vibes.forEach(vk => {
+    const v = VIBES.find(x => x.key === vk);
+    if (v) v.tags.slice(0, 2).forEach(t => tags.add(t));
+  });
+
+  // Always add Bangkok food angle
+  tags.add('ร้านอร่อยกรุงเทพ');
+  tags.add('bangkokfood');
+
+  return [...tags];
+}
+
+function generateQuery() {
+  const area = AREAS.find(a => a.th === state.area);
+  const cat = CATEGORIES.find(c => c.key === state.cat);
+  const vibes = state.vibes.map(vk => VIBES.find(x=>x.key===vk)?.tags[0]).filter(Boolean);
+  return [
+    `${cat.th}${area.th}`,
+    `${cat.th} ${area.th}`,
+    ...vibes,
+    cat.tags[0],
+    area.th,
+  ];
+}
+
+// ---------- Render Tags ----------
+function renderTags() {
+  const tags = generateTags();
+  $('tagList').innerHTML = tags.map(t =>
+    `<span class="tag" data-copy="#${t}">#${t}</span>`
+  ).join('');
+}
+
+// ---------- Render Signature dishes ----------
+function renderSigs() {
+  const dishes = SIGNATURE_DISHES[state.cat] || [];
+  $('sigList').innerHTML = dishes.map(d => `<span class="sig">${escapeHtml(d)}</span>`).join('');
+}
+
+// ---------- Render Platforms preview ----------
+function renderPlatPreview() {
+  $('platCount').textContent = PLATFORMS.length;
+  $('platList').innerHTML = PLATFORMS.map(p =>
+    `<span class="plat-badge">${p.icon} ${p.name}</span>`
+  ).join('');
+}
+
+$('tagList').addEventListener('click', e => {
+  const tag = e.target.closest('.tag');
+  if (!tag) return;
+  const text = tag.dataset.copy;
+  navigator.clipboard.writeText(text).then(() => {
+    tag.classList.add('copied');
+    showToast(`คัดลอก ${text} แล้ว ✨`);
+    setTimeout(() => tag.classList.remove('copied'), 1200);
+  });
+});
+
+// ---------- Render Launches ----------
+function renderLaunches() {
+  const q = generateQuery();
+  const tags = generateTags();
+  $('launches').innerHTML = PLATFORMS.map(p => {
+    const url = p.url(q);
+    return `<a class="launch-btn ${p.cls}" href="${url}" target="_blank" rel="noopener" data-platform="${p.key}">
+      <span class="icon">${p.icon}</span>
+      <div class="name">${p.name}</div>
+      <div class="sub">${p.sub}</div>
+    </a>`;
+  }).join('');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-platform]');
+  if (b) saveHistory();
+});
+
+// ---------- YOLO Launch (with confirm modal) ----------
+function openModal() {
+  const area = AREAS.find(a => a.th === state.area);
+  const cat = CATEGORIES.find(c => c.key === state.cat);
+  const vibeLabels = state.vibes.map(vk => VIBES.find(x=>x.key===vk)?.th).filter(Boolean);
+
+  $('modalSummary').textContent =
+    `${cat.emoji} ${cat.th} · ${area.emoji} ${area.th}` +
+    (vibeLabels.length ? ` · ${vibeLabels.join(' · ')}` : '');
+
+  // Tags
+  const tags = generateTags().slice(0, 8);
+  $('modalTags').innerHTML = tags.map(t => `<span class="tag">#${t}</span>`).join('');
+
+  // Signature dishes
+  const dishes = SIGNATURE_DISHES[state.cat] || [];
+  $('modalSigs').innerHTML = dishes.map(d => `<span class="sig">${escapeHtml(d)}</span>`).join('');
+
+  // Platforms
+  $('modalPlats').innerHTML = PLATFORMS.map(p =>
+    `<span class="plat-badge">${p.icon} ${p.name}</span>`
+  ).join('');
+
+  $('modalOverlay').classList.add('show');
+}
+
+function closeModal() {
+  $('modalOverlay').classList.remove('show');
+}
+
+function executeOpenAll() {
+  const q = generateQuery();
+  let opened = 0;
+  PLATFORMS.forEach((p, i) => {
+    setTimeout(() => {
+      window.open(p.url(q), '_blank', 'noopener');
+      opened++;
+      if (opened === PLATFORMS.length) showToast(`เปิดให้ ${opened} แท็บ — go go! 🚀`);
+    }, i * 120);
+  });
+  saveHistory();
+}
+
+$('yoloBtn').addEventListener('click', openModal);
+$('modalCancel').addEventListener('click', closeModal);
+$('modalGo').addEventListener('click', () => {
+  closeModal();
+  executeOpenAll();
+});
+$('modalOverlay').addEventListener('click', e => {
+  if (e.target === $('modalOverlay')) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ---------- Packs ----------
+function renderPacks() {
+  $('packs').innerHTML = PACKS.map(p =>
+    `<div class="pack ${p.id}" data-pack="${p.id}">
+      <div class="pack-emoji">${p.emoji}</div>
+      <div class="pack-title">${p.title}</div>
+      <div class="pack-desc">${p.desc}</div>
+    </div>`
+  ).join('');
+}
+$('packs').addEventListener('click', e => {
+  const card = e.target.closest('[data-pack]');
+  if (!card) return;
+  const pack = PACKS.find(p => p.id === card.dataset.pack);
+  if (!pack) return;
+  state.area = pack.area;
+  state.cat = pack.cat;
+  state.vibes = [...pack.vibes];
+  renderAll();
+  showToast(`โหลด "${pack.title}" แล้ว — กด YOLO ต่อได้เลย 🎉`);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ---------- History (localStorage) ----------
+function saveHistory() {
+  const cat = CATEGORIES.find(c => c.key === state.cat);
+  const label = `${cat.emoji} ${cat.th} · ${state.area}${state.vibes.length ? ' · '+state.vibes.length+' vibes' : ''}`;
+  const entry = { label, state: JSON.parse(JSON.stringify(state)), ts: Date.now() };
+  let hist = JSON.parse(localStorage.getItem('yh_history') || '[]');
+  // Dedupe by label
+  hist = hist.filter(h => h.label !== label);
+  hist.unshift(entry);
+  hist = hist.slice(0, 12);
+  localStorage.setItem('yh_history', JSON.stringify(hist));
+  renderHistory();
+}
+
+function renderHistory() {
+  const hist = JSON.parse(localStorage.getItem('yh_history') || '[]');
+  if (!hist.length) {
+    $('savedList').innerHTML = '<div class="saved-empty">ยังว่างเปล่า — ลองค้นหาแล้วประวัติจะมาโผล่ที่นี่ ✨</div>';
+    return;
+  }
+  $('savedList').innerHTML = hist.map((h, i) =>
+    `<div class="saved-item" data-idx="${i}">${escapeHtml(h.label)} <span class="x" data-del="${i}">×</span></div>`
+  ).join('');
+}
+
+$('savedList').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    let hist = JSON.parse(localStorage.getItem('yh_history') || '[]');
+    hist.splice(+del.dataset.del, 1);
+    localStorage.setItem('yh_history', JSON.stringify(hist));
+    renderHistory();
+    e.stopPropagation();
+    return;
+  }
+  const it = e.target.closest('[data-idx]');
+  if (it) {
+    const hist = JSON.parse(localStorage.getItem('yh_history') || '[]');
+    const h = hist[+it.dataset.idx];
+    if (h) {
+      state = JSON.parse(JSON.stringify(h.state));
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+});
+
+// ---------- Util ----------
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ---------- Init ----------
+function renderAll() {
+  renderChips();
+  renderTags();
+  renderSigs();
+  renderLaunches();
+}
+
+renderAll();
+renderPlatPreview();
+renderPacks();
+renderHistory();
+</script>
+</body>
+</html>
